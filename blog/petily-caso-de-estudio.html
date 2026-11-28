@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petily: de proyecto de curso a app real · Caso de estudio UX/UI</title>
+<meta name="description" content="Cómo rediseñé Petily, la libreta sanitaria de mascotas que hice en 2021 en un curso de UX/UI: qué saqué, qué aprendí de los usuarios y cómo llegó a tener lista de espera en 2026.">
+<link rel="canonical" href="https://chechdebug.github.io/petily/blog/petily-caso-de-estudio.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Petily: de proyecto de curso a app real">
+<meta property="og:description" content="El rediseño de Petily, la libreta sanitaria de tu mascota en el celular. Caso de estudio UX/UI 2021–2026.">
+<meta property="og:url" content="https://chechdebug.github.io/petily/blog/petily-caso-de-estudio.html">
+<meta property="og:image" content="https://chechdebug.github.io/petily/isotipo.webp">
+<meta name="theme-color" content="#FBFFA5">
+<link rel="icon" href="../isotipo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap">
+<link rel="stylesheet" href="blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Petily: de proyecto de curso a app real",
+  "description": "Caso de estudio UX/UI del rediseño de Petily, la libreta sanitaria de mascotas, de 2021 a 2026.",
+  "image": "https://chechdebug.github.io/petily/isotipo.webp",
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "inLanguage": "es-AR",
+  "author": { "@type": "Person", "name": "Cecilia" },
+  "publisher": { "@type": "Organization", "name": "Petily", "logo": { "@type": "ImageObject", "url": "https://chechdebug.github.io/petily/isotipo.webp" } },
+  "mainEntityOfPage": "https://chechdebug.github.io/petily/blog/petily-caso-de-estudio.html"
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="../"><img src="../isotipo.webp" alt="" width="40" height="40"><span>Petily</span></a>
+      <a class="pill" href="../?utm_source=blog-caso-estudio&amp;utm_content=menu#anotarme">Anotarme</a>
+    </nav>
+    <p class="kicker"><a href="./" style="color: inherit; text-decoration: none;">Blog</a> · Caso de estudio UX/UI</p>
+    <h1>Petily: de proyecto de curso a app real</h1>
+    <p class="meta">Por Cecilia · 28 de noviembre de 2026 · 7 minutos de lectura</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <p class="lead">En 2021 diseñé Petily para un curso de UX/UI: una app para cuidar a tu mascota que hacía de todo. En 2026 la retomé con una pregunta más incómoda: ¿la usaría alguien de verdad? Este es el camino de una app que quería hacer todo a una que hace una sola cosa bien.</p>
+
+    <div class="cta-strip">
+      <p><strong>Petily ya tiene lista de espera.</strong> Te avisa antes de cada vacuna y desparasitación de tu mascota.</p>
+      <a class="btn" href="../?utm_source=blog-caso-estudio&amp;utm_content=arriba#anotarme">Anotarme</a>
+    </div>
+
+    <h2>La primera versión (2021–2022)</h2>
+    <p>Petily nació como proyecto final de la carrera de Diseño UX/UI en Coderhouse. El nombre junta <em>pet</em> con <em>ILY</em>, la abreviatura de <em>I love you</em>. El ícono es un círculo con un perro, un gato y un ave en espacio negativo, sobre un semicírculo verde que representa el campo.</p>
+    <p>El proceso fue el clásico de un curso: entrevistas a cinco personas, una persona usuaria (Ezequiel, 35 años, dueño de un perro), card sorting, flujos de tareas, arquitectura de información, wireframes, pruebas de usabilidad, evaluación heurística y chequeo de contraste con Stark. El resultado fue una app para iPhone con calendario, salud, chat, mapa de veterinarias, códigos QR para las chapitas, alertas de mascotas perdidas y una sección de contenidos.</p>
+    <p>La publiqué en Medium en 2023 y quedó ahí. Funcionaba como portfolio, pero tenía un problema que en ese momento no veía.</p>
+
+    <h2>Lo que no funcionaba</h2>
+    <p>Volver a mirar un proyecto propio años después es incómodo. Petily intentaba resolver ocho problemas a la vez, y por eso no resolvía ninguno del todo. La pantalla de inicio tenía tarjetas de cumpleaños, alimentación, extravío, vacunas y amigos, todas con el mismo peso. La persona usuaria era inventada. Y algunas tareas, como buscar en el mapa, no las completaban todas las personas en las pruebas.</p>
+    <p>La pregunta para 2026 fue simple: si Petily tuviera que hacer una sola cosa, ¿cuál sería?</p>
+
+    <h2>Investigar de nuevo, esta vez con gente real</h2>
+    <p>Hablé con dueñas y dueños de perros y gatos, leí reseñas de apps de mascotas en las tiendas y revisé qué ofrecen las alternativas de Argentina y la región. Aparecieron tres patrones:</p>
+    <ul>
+      <li><strong>El carnet de papel se pierde.</strong> Queda en la veterinaria, se moja o nadie sabe dónde está cuando lo piden.</li>
+      <li><strong>Nadie se acuerda de la próxima fecha.</strong> La pipeta, la antirrábica, el refuerzo: se pasan por olvido, no por falta de cariño.</li>
+      <li><strong>Las apps que existen piden demasiado.</strong> Algunas dependen de que tu veterinaria use su sistema, otras te piden crear una cuenta antes de mostrarte algo, y algunas solo están en Android.</li>
+    </ul>
+    <p>Y una frase de una entrevista cambió todo el diseño:</p>
+    <blockquote>“Tendría que ser como el calendario menstrual, así de fácil.”<cite>Una de las personas entrevistadas</cite></blockquote>
+    <p>Esa comparación resolvió el modelo mental: un calendario con puntitos de colores, que te avisa antes, y que se usa en segundos.</p>
+
+    <aside class="cta-mid" aria-label="Lista de espera de Petily">
+      <img src="../isotipo.webp" alt="" width="56" height="56">
+      <strong>¿Te pasa lo mismo con tu mascota?</strong>
+      <p>Petily te avisa 10, 7 y 2 días antes de cada dosis. Anotate y te escribimos cuando esté lista.</p>
+      <a class="btn" href="../?utm_source=blog-caso-estudio&amp;utm_content=mitad#anotarme">Quiero que me avise</a>
+    </aside>
+
+    <h2>Una sola cosa: la libreta sanitaria</h2>
+    <p>Petily pasó a ser la libreta sanitaria de tu mascota en el celular, con avisos antes de cada vacuna y desparasitación. Todo lo demás quedó afuera: el chat, el mapa, las mascotas perdidas, la red social. Decir que no fue la decisión de diseño más importante.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Versión 2021</th><th>Versión 2026</th></tr></thead>
+        <tbody>
+          <tr><td>Ocho funciones en la pantalla de inicio</td><td>Un calendario y el próximo evento</td></tr>
+          <tr><td>Crear cuenta para empezar</td><td>Sin cuenta: los datos quedan en tu celular</td></tr>
+          <tr><td>Registro con muchos campos</td><td>Nombre y especie; foto y fecha opcionales</td></tr>
+          <tr><td>Solo iPhone</td><td>iPhone y Android</td></tr>
+          <tr><td>Estados con verde y rojo de sistema</td><td>Color, ícono y palabra en cada estado</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Durante el diseño apareció algo que no estaba en el plan: la vacuna antirrábica es obligatoria en Argentina y a veces te piden el certificado (el paseador, la guardería, una veterinaria nueva). Por eso cada evento permite sacarle una foto al carnet, y la libreta se exporta en PDF.</p>
+
+    <h2>La marca: conservar lo que ya funcionaba</h2>
+    <p>Mi primer intento de rediseño visual no se parecía a Petily: lo había hecho con colores aproximados. Volví a la entrega original y recuperé la paleta exacta: verde profundo, verde petróleo, arena, limón y gris.</p>
+    <div class="swatches" aria-label="Paleta de Petily">
+      <span><i style="background:#003636"></i>Verde profundo</span>
+      <span><i style="background:#015656"></i>Verde petróleo</span>
+      <span><i style="background:#D9D6A9"></i>Arena</span>
+      <span><i style="background:#FBFFA5"></i>Limón</span>
+      <span><i style="background:#007575"></i>Teal vivo</span>
+    </div>
+    <ul>
+      <li><strong>Tipografía:</strong> SF Pro Display solo existe en iPhone, así que la reemplacé por dos fuentes que andan en todos lados: Fraunces ExtraBold para la marca y los títulos, y DM Sans para la interfaz.</li>
+      <li><strong>Un color de acento:</strong> probé durazno y aqua; me quedé con un teal vivo que ya estaba en la tira de colores original. Se usa solo para acciones de marca, nunca para estados de salud.</li>
+      <li><strong>Modo noche:</strong> el limón pasa a ser el protagonista sobre un verde casi negro.</li>
+      <li><strong>Accesibilidad:</strong> los estados nunca dependen solo del color, y ajusté el texto secundario del modo noche porque no llegaba al contraste mínimo.</li>
+    </ul>
+    <p>Todo eso quedó documentado en un sistema de diseño, con los colores, las tipografías, los componentes y el tono de voz, y con él diseñé el MVP: bienvenida, registro, inicio con calendario, agregar evento, libreta y avisos.</p>
+
+    <h2>De diseño a producto en producción</h2>
+    <p>Un caso de estudio suele terminar en el prototipo. Esta vez quise ir un paso más: saber si a la gente le interesa antes de programar la app.</p>
+    <ul>
+      <li><strong>Posicionamiento:</strong> Petily es para personas ocupadas que cuidan mucho a su mascota pero no tienen la cabeza para acordarse de cada fecha. La frase: <em>“Una cosa menos en la cabeza.”</em></li>
+      <li><strong>Landing con lista de espera:</strong> publicada gratis, con las inscripciones guardadas en una planilla y una pregunta para validar el problema: cómo llevás hoy las vacunas de tu mascota.</li>
+      <li><strong>Medición:</strong> cada link que comparto lleva una etiqueta, así sé si la gente llega desde Instagram, paseadores o este mismo blog.</li>
+    </ul>
+
+    <h2>Qué aprendí</h2>
+    <ol>
+      <li><strong>Sacar es más difícil que agregar,</strong> y es lo que más mejora un producto.</li>
+      <li><strong>Una frase de una persona real vale más que una persona inventada.</strong></li>
+      <li><strong>La marca se respeta con valores exactos,</strong> no con colores parecidos.</li>
+      <li><strong>Un portfolio puede estar en producción.</strong> Medir si alguien se anota dice más que cualquier mockup.</li>
+    </ol>
+    <p>Lo que sigue: probar el prototipo con más personas, construir la primera versión instalable y ver qué dicen las respuestas de la lista de espera.</p>
+
+    <section class="cta-end" aria-label="Lista de espera de Petily">
+      <h2>Una cosa menos en la cabeza.</h2>
+      <p>Petily te avisa antes de cada vacuna y desparasitación, y guarda la libreta sanitaria de tu mascota en el celular. Es gratis y no necesitás crear cuenta.</p>
+      <a class="btn" href="../?utm_source=blog-caso-estudio&amp;utm_content=cierre#anotarme">Anotarme a la lista</a>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">Petily · Hecho en Argentina</a>
+    <span><a href="./">Blog</a> · <a href="../privacidad.html">Privacidad</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var GA_ID = 'G-8CTXSXZYDK';
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (local) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID);
+})();
+</script>
+</body>
+</html>

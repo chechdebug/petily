@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog de Petily</title>
+<meta name="description" content="Notas sobre la salud de tu mascota, la libreta sanitaria y cómo se diseñó Petily.">
+<link rel="canonical" href="https://chechdebug.github.io/petily/blog/">
+<meta property="og:title" content="Blog de Petily">
+<meta property="og:description" content="Notas sobre la libreta sanitaria de tu mascota y cómo se diseñó Petily.">
+<meta property="og:url" content="https://chechdebug.github.io/petily/blog/">
+<meta property="og:image" content="https://chechdebug.github.io/petily/isotipo.webp">
+<meta name="theme-color" content="#FBFFA5">
+<link rel="icon" href="../isotipo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav class="nav" aria-label="Principal">
+      <a class="brand" href="../"><img src="../isotipo.webp" alt="" width="40" height="40"><span>Petily</span></a>
+      <a class="pill" href="../?utm_source=blog&amp;utm_content=menu#anotarme">Anotarme</a>
+    </nav>
+    <p class="kicker">Blog</p>
+    <h1>Notas para tener una cosa menos en la cabeza</h1>
+    <p class="meta">Sobre la libreta sanitaria de tu mascota y cómo se hace Petily.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="posts">
+    <a class="post" href="petily-caso-de-estudio.html">
+      <span class="tag">Caso de estudio UX/UI</span>
+      <h2>Petily: de proyecto de curso a app real</h2>
+      <p>Cómo una app que quería hacer todo se convirtió en una que hace una sola cosa bien. 28 de noviembre de 2026.</p>
+    </a>
+  </div>
+
+  <section class="cta-end" aria-label="Lista de espera de Petily">
+    <h2>Una cosa menos en la cabeza.</h2>
+    <p>Petily te avisa antes de cada vacuna y desparasitación de tu mascota. Anotate y te avisamos cuando esté lista.</p>
+    <a class="btn" href="../?utm_source=blog&amp;utm_content=indice#anotarme">Anotarme a la lista</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../">Petily · Hecho en Argentina</a>
+    <a href="../privacidad.html">Privacidad</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var GA_ID = 'G-8CTXSXZYDK';
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (local) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID);
+})();
+</script>
+</body>
+</html>

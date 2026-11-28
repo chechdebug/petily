@@ -72,6 +72,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--title); text-wrap: b
 .hero h1 { font-weight: 800; font-size: clamp(44px, 7vw, 76px); line-height: 0.98; }
 .lead { font-size: 20px; line-height: 1.5; margin: 20px 0 28px; max-width: 30ch; color: var(--ink); }
 
+#anotarme { scroll-margin-top: 32px; }
 /* Form */
 form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -163,7 +164,10 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
         <img class="isotipo" src="isotipo.webp" alt="" width="44" height="44">
         <span>Petily</span>
       </a>
-      <a class="skip" href="#anotarme">Anotarme</a>
+      <div style="display: flex; gap: 18px; align-items: center;">
+        <a href="blog/" style="font-size: 15px; font-weight: 700; text-decoration: none; color: var(--title);">Blog</a>
+        <a class="skip" href="#anotarme">Anotarme</a>
+      </div>
     </div>
 
     <div class="hero-grid">
@@ -325,7 +329,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
 <footer>
   <div class="wrap">
     <span>Petily · Hecho en Argentina</span>
-    <a href="privacidad.html">Privacidad</a>
+    <span><a href="blog/">Blog</a> · <a href="privacidad.html">Privacidad</a></span>
   </div>
 </footer>
 
