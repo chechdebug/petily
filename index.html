@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petily</title>
+<meta name="description" content="Una cosa menos en la cabeza. Petily te avisa antes de cada vacuna y desparasitación, y guarda la libreta sanitaria de tu mascota en el celular.">
+<meta property="og:title" content="Petily · Una cosa menos en la cabeza">
+<meta property="og:description" content="La libreta sanitaria de tu mascota en el celular. Te avisa antes de cada vacuna y desparasitación.">
+<meta property="og:image" content="https://chechdebug.github.io/petily/isotipo.webp">
+<meta name="theme-color" content="#FBFFA5">
+<link rel="canonical" href="https://chechdebug.github.io/petily/">
+<meta property="og:url" content="https://chechdebug.github.io/petily/"><link rel="icon" href="isotipo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap">
+<style>
+/* Banda limón con blob arriba, contenido crema, franja "campo" verde para el certificado. */
+:root {
+  --bg: #FDFFE6;
+  --band: #FBFFA5;
+  --campo: #015656;
+  --on-campo: #FBFFA5;
+  --card: #FFFFFF;
+  --line: #E6E8C9;
+  --ink: #003636;
+  --muted: #015656;
+  --title: #003636;
+  --primary: #003636;
+  --on-primary: #FBFFA5;
+  --accent: #007575;
+  --on-accent: #FBFFA5;
+  --sand: #D9D6A9;
+  --warn: #F3E38A;
+  --on-warn: #5A4A00;
+  --error: #A3312B;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #002517; --band: #003636; --campo: #015656; --on-campo: #FBFFA5;
+    --card: #003636; --line: #0B4A4A; --ink: #FDFFE6; --muted: #B3CBC3; --title: #FBFFA5;
+    --primary: #FBFFA5; --on-primary: #003636; --warn: #E6D36A; --on-warn: #3A3000; --error: #F2A49E;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #002517; --band: #003636; --campo: #015656; --on-campo: #FBFFA5;
+  --card: #003636; --line: #0B4A4A; --ink: #FDFFE6; --muted: #B3CBC3; --title: #FBFFA5;
+  --primary: #FBFFA5; --on-primary: #003636; --warn: #E6D36A; --on-warn: #3A3000; --error: #F2A49E;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.55; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); color: var(--title); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+.isotipo { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; clip-path: circle(41.5% at 50% 49%); }
+
+/* Hero */
+.hero { background: var(--band); border-radius: 0 0 72px 72px; padding-block: 20px 72px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.brand span { font-family: var(--font-display); font-weight: 800; font-size: 28px; color: var(--title); letter-spacing: -0.02em; }
+.top a.skip { font-size: 15px; font-weight: 700; text-decoration: none; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--title); color: var(--title); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 48px; align-items: center; margin-top: 56px; }
+.hero h1 { font-weight: 800; font-size: clamp(44px, 7vw, 76px); line-height: 0.98; }
+.lead { font-size: 20px; line-height: 1.5; margin: 20px 0 28px; max-width: 30ch; color: var(--ink); }
+
+/* Form */
+form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+label, .legend { font-size: 14px; font-weight: 500; color: var(--muted); }
+input[type="email"], select { font: inherit; font-size: 17px; height: 54px; border-radius: 14px; border: 1.5px solid var(--campo); background: var(--card); color: var(--ink); padding: 0 16px; width: 100%; }
+select { border-width: 1px; border-color: var(--line); appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.email-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.email-row .field { flex: 1 1 240px; }
+.cta { font: inherit; font-size: 17px; font-weight: 700; height: 54px; padding: 0 26px; border-radius: 999px; border: 0; background: var(--primary); color: var(--on-primary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; align-self: flex-end; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chips label { font-size: 15px; font-weight: 700; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.chips input:checked + label { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.chips input:focus-visible + label, input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.fine { font-size: 14px; color: var(--muted); margin: 0; }
+.error { font-size: 14px; color: var(--error); margin: 0; font-weight: 500; }
+.ok { background: var(--card); border: 1.5px solid var(--campo); border-radius: 20px; padding: 22px; max-width: 480px; }
+.ok:focus { outline: none; }
+.ok h2 { font-size: 28px; }
+.ok p { margin: 8px 0 0; }
+
+/* Notificaciones */
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.notif { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+.notif .isotipo { width: 40px; height: 40px; grid-row: span 2; }
+.notif .meta { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.notif .meta b { color: var(--ink); font-weight: 700; }
+.notif p { margin: 0; font-size: 16px; line-height: 1.4; }
+.notif:nth-child(2) { margin-left: 28px; }
+.notif:nth-child(3) { margin-left: 56px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--warn); color: var(--on-warn); margin-top: 6px; }
+
+/* Secciones */
+section { padding-block: 80px; }
+.kicker { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+section h2 { font-weight: 800; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.05; max-width: 18ch; }
+.steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: paso; }
+.steps li { counter-increment: paso; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+.steps li::before { content: counter(paso); display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; margin-bottom: 16px; }
+.steps h3 { font-size: 22px; font-weight: 700; }
+.steps p { margin: 8px 0 0; color: var(--muted); }
+.campo { background: var(--campo); color: var(--on-campo); border-radius: 72px 72px 0 0; }
+.campo h2 { color: var(--on-campo); }
+.campo .kicker { color: var(--sand); }
+.campo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.campo p { font-size: 19px; max-width: 42ch; }
+.doc { background: var(--bg); color: var(--ink); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+.doc-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.doc-row .ico { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%; background: var(--sand); color: #003636; display: flex; align-items: center; justify-content: center; }
+.doc-row b { display: block; }
+.doc-row span { font-size: 14px; color: var(--muted); }
+.doc .cta { align-self: flex-start; height: 46px; font-size: 15px; }
+.faq { background: var(--bg); }
+.faq-list { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; max-width: 760px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; }
+summary { cursor: pointer; font-weight: 700; font-size: 18px; padding: 14px 0; list-style-position: outside; }
+details p { margin: 0 0 16px; color: var(--muted); }
+.cierre { text-align: left; padding-block: 72px 96px; }
+.cierre-box { background: var(--band); border-radius: 40px; padding: 44px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.cierre-box h2 { font-size: clamp(30px, 4vw, 44px); max-width: 16ch; }
+footer { padding-block: 0 40px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+
+@media (max-width: 860px) {
+  .hero-grid, .campo-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .notif:nth-child(2), .notif:nth-child(3) { margin-left: 0; }
+  .hero { border-radius: 0 0 48px 48px; }
+  .campo { border-radius: 48px 48px 0 0; }
+  section { padding-block: 56px; }
+  .cierre-box { padding: 28px; border-radius: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .notif { animation: llega 0.5s ease-out both; }
+  .notif:nth-child(2) { animation-delay: 0.15s; }
+  .notif:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes llega { from { transform: translateY(8px); } to { transform: none; } }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#" aria-label="Petily, inicio">
+        <img class="isotipo" src="isotipo.webp" alt="" width="44" height="44">
+        <span>Petily</span>
+      </a>
+      <a class="skip" href="#anotarme">Anotarme</a>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>Una cosa menos en la cabeza.</h1>
+        <p class="lead">Petily te avisa antes de cada vacuna y desparasitación, y guarda la libreta sanitaria de tu mascota en el celular.</p>
+
+        <div id="anotarme">
+          <form id="lista" name="lista-de-espera" novalidate>
+            <p hidden><label>No completes este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+            <div class="email-row">
+              <div class="field">
+                <label for="email">Tu mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@gmail.com" required>
+              </div>
+              <button class="cta" type="submit">Avisame cuando esté</button>
+            </div>
+            <p id="email-error" class="error" hidden>Escribí un mail válido, por ejemplo nombre@gmail.com.</p>
+
+            <fieldset>
+              <span class="legend">¿Qué mascota tenés? (opcional)</span>
+              <div class="chips">
+                <input type="radio" id="m-perro" name="mascota" value="perro"><label for="m-perro">Perro</label>
+                <input type="radio" id="m-gato" name="mascota" value="gato"><label for="m-gato">Gato</label>
+                <input type="radio" id="m-ambos" name="mascota" value="perro y gato"><label for="m-ambos">Los dos</label>
+                <input type="radio" id="m-otra" name="mascota" value="otra"><label for="m-otra">Otra</label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="hoy">Hoy, ¿cómo llevás sus vacunas? (opcional)</label>
+              <select id="hoy" name="como-lo-lleva-hoy">
+                <option value="">Elegí una opción</option>
+                <option>Con el carnet de papel</option>
+                <option>Con fotos en el celular</option>
+                <option>Me avisa la veterinaria</option>
+                <option>Me acuerdo yo (a veces)</option>
+                <option>No llevo registro</option>
+              </select>
+            </div>
+
+            <p class="fine">Solo usamos tu mail para avisarte cuando Petily esté lista. Nada de spam. Contamos las visitas con Google Analytics, sin saber quién sos. <a href="privacidad.html">Política de privacidad</a>.</p>
+            <p id="send-error" class="error" hidden>No pudimos anotarte. Revisá tu conexión y probá de nuevo.</p>
+          </form>
+
+          <div id="gracias" class="ok" hidden tabindex="-1">
+            <h2>¡Listo, te anotamos!</h2>
+            <p>Te escribimos apenas Petily esté para usar. Una cosa menos.</p>
+            <p id="preview-note" class="fine" hidden>Vista previa: todavía no está conectada la planilla de Google, así que este mail no se guardó.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack" aria-label="Ejemplos de avisos de Petily">
+        <div class="notif">
+          <img class="isotipo" src="isotipo.webp" alt="" width="40" height="40">
+          <div class="meta"><b>Petily</b><span>10 días antes</span></div>
+          <div>
+            <p>En 10 días le toca la pipeta a Luna. ¿Ya la tenés?</p>
+          </div>
+        </div>
+        <div class="notif">
+          <img class="isotipo" src="isotipo.webp" alt="" width="40" height="40">
+          <div class="meta"><b>Petily</b><span>7 días antes</span></div>
+          <div>
+            <p>Falta una semana para la antirrábica de Luna.</p>
+            <span class="pill">En 7 días</span>
+          </div>
+        </div>
+        <div class="notif">
+          <img class="isotipo" src="isotipo.webp" alt="" width="40" height="40">
+          <div class="meta"><b>Petily</b><span>El día</span></div>
+          <div>
+            <p>Hoy le toca a Luna. Cuando se la des, tocá «Ya se la di» y listo. Una cosa menos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="kicker">Cómo funciona</p>
+      <h2>Lo cargás una vez y te olvidás.</h2>
+      <ol class="steps">
+        <li>
+          <h3>Anotás a tu mascota</h3>
+          <p>Nombre y si es perro, gato u otra. En 30 segundos, sin crear cuenta.</p>
+        </li>
+        <li>
+          <h3>Cargás lo que le hiciste</h3>
+          <p>Vacuna, desparasitación, consulta o medicación, con la fecha y cada cuánto se repite.</p>
+        </li>
+        <li>
+          <h3>Petily te avisa</h3>
+          <p>10, 7 y 2 días antes de la próxima dosis. Vos solo tenés que mimarla.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="campo">
+    <div class="wrap campo-grid">
+      <div>
+        <p class="kicker">Para cuando te la piden</p>
+        <h2>La antirrábica siempre a mano.</h2>
+        <p>Sacale una foto al certificado y queda guardado junto a cada vacuna. Si el paseador, la guardería o la veterinaria nueva te piden la libreta, se la mandás en PDF.</p>
+      </div>
+      <div class="doc" aria-label="Ejemplo de libreta de Luna">
+        <div class="doc-row">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h4"></path></svg></span>
+          <div><b>Antirrábica</b><span>27 nov 2026 · certificado adjunto</span></div>
+        </div>
+        <div class="doc-row">
+          <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7a3.5 3.5 0 0 0-5-5L2 12a3.5 3.5 0 0 0 5 5zM9.5 9.5l5 5"></path></svg></span>
+          <div><b>Desparasitación</b><span>12 sep 2026 · próxima 12 dic</span></div>
+        </div>
+        <span class="cta" aria-hidden="true">Exportar PDF</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <p class="kicker">Preguntas</p>
+      <h2>Lo que nos vienen preguntando.</h2>
+      <div class="faq-list">
+        <details>
+          <summary>¿Cuánto cuesta?</summary>
+          <p>Nada. Petily es gratis para llevar la libreta y recibir los avisos.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que crear una cuenta?</summary>
+          <p>No. Abrís la app, anotás a tu mascota y listo. Tus datos quedan guardados en tu celular.</p>
+        </details>
+        <details>
+          <summary>¿Funciona en iPhone y en Android?</summary>
+          <p>Sí. Arranca como web que se instala en la pantalla de inicio de cualquier celular, y después llega a las tiendas.</p>
+        </details>
+        <details>
+          <summary>¿Petily me dice qué vacunas darle?</summary>
+          <p>No. Eso lo decide tu veterinaria. Petily te ayuda a anotarlo y a no olvidarte de la próxima fecha.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap cierre">
+    <div class="cierre-box">
+      <h2>Que la próxima pipeta no te tome por sorpresa.</h2>
+      <a class="cta" href="#anotarme">Anotarme a la lista</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Petily · Hecho en Argentina</span>
+    <a href="privacidad.html">Privacidad</a>
+  </div>
+</footer>
+
+<script>
+/* Configuración: pegá acá el link del script de Google Sheets y el ID de Google Analytics. */
+var PETILY_CONFIG = {
+  sheetsUrl: 'https://script.google.com/macros/s/AKfycbxxHcP-UD3dUJW7TozNNqq6fRmmb0EhIECNQV-56hqZM7fhEaYQO2VgYu4Mo1uZy0Vw/exec',
+  gaId: 'G-8CTXSXZYDK'
+};
+</script>
+<script>
+(function () {
+  var cfg = window.PETILY_CONFIG || {};
+
+  var local = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (!local && /^G-[A-Z0-9]+$/.test(cfg.gaId || '')) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.gaId;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', cfg.gaId);
+  }
+
+  function track(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+
+  var params = new URLSearchParams(location.search);
+  var origen = params.get('utm_source') || params.get('ref') || (document.referrer ? new URL(document.referrer).hostname : 'directo');
+
+  var form = document.getElementById('lista');
+  var email = document.getElementById('email');
+  var emailError = document.getElementById('email-error');
+  var sendError = document.getElementById('send-error');
+  var button = form.querySelector('button[type="submit"]');
+  var gracias = document.getElementById('gracias');
+  var previewNote = document.getElementById('preview-note');
+  var connected = /^https:\/\/script\.google\.com\//.test(cfg.sheetsUrl || '');
+
+  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+
+  email.addEventListener('input', function () { emailError.hidden = true; email.removeAttribute('aria-invalid'); });
+
+  function done(mascota) {
+    form.hidden = true;
+    gracias.hidden = false;
+    previewNote.hidden = connected;
+    gracias.focus();
+    track('generate_lead', { mascota: mascota || 'sin dato', origen: origen });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    sendError.hidden = true;
+    if (!validEmail(email.value)) {
+      emailError.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    var data = new FormData(form);
+    var payload = {
+      email: email.value.trim(),
+      mascota: data.get('mascota') || '',
+      comoLoLleva: data.get('como-lo-lleva-hoy') || '',
+      origen: origen,
+      trampa: data.get('bot-field') || ''
+    };
+    if (!connected) { done(payload.mascota); return; }
+    button.disabled = true;
+    button.textContent = 'Anotando…';
+    fetch(cfg.sheetsUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(function () { done(payload.mascota); })
+      .catch(function () {
+        sendError.hidden = false;
+        button.disabled = false;
+        button.textContent = 'Avisame cuando esté';
+      });
+  });
+})();
+</script>
+</body>
+</html>

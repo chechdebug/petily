@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidad · Petily</title>
+<meta name="description" content="Qué datos pide Petily, para qué los usa, dónde se guardan y cómo pedir que los borremos.">
+<link rel="canonical" href="https://chechdebug.github.io/petily/privacidad.html">
+<meta name="theme-color" content="#FBFFA5">
+<link rel="icon" href="isotipo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap">
+<style>
+:root {
+  --bg: #FDFFE6; --band: #FBFFA5; --card: #FFFFFF; --line: #E6E8C9;
+  --ink: #003636; --muted: #015656; --title: #003636; --accent: #007575;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #002517; --band: #003636; --card: #003636; --line: #0B4A4A; --ink: #FDFFE6; --muted: #B3CBC3; --title: #FBFFA5; --accent: #7FD1C7; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #002517; --band: #003636; --card: #003636; --line: #0B4A4A; --ink: #FDFFE6; --muted: #B3CBC3; --title: #FBFFA5; --accent: #7FD1C7; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+header { background: var(--band); border-radius: 0 0 56px 56px; padding-block: 20px 48px; }
+.brand { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.brand img { width: 40px; height: 40px; object-fit: cover; clip-path: circle(41.5% at 50% 49%); }
+.brand span { font-family: var(--font-display); font-weight: 800; font-size: 26px; color: var(--title); letter-spacing: -0.02em; }
+h1, h2 { font-family: var(--font-display); color: var(--title); text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-weight: 800; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; margin: 40px 0 8px; }
+.updated { color: var(--muted); margin: 0; font-size: 15px; }
+main { padding-block: 40px 72px; }
+h2 { font-weight: 700; font-size: 24px; margin: 36px 0 8px; }
+p, li { max-width: 65ch; }
+ul { padding-left: 20px; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); font-weight: 500; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.legal { font-size: 14px; color: var(--muted); }
+footer { padding-block: 0 40px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="isotipo.webp" alt="" width="40" height="40"><span>Petily</span></a>
+    <h1>Tu privacidad</h1>
+    <p class="updated">Última actualización: 28 de noviembre de 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="box">
+    <p><strong>En corto:</strong> te pedimos el mail solo para avisarte cuando Petily esté lista. No lo vendemos ni lo compartimos. Podés pedir que lo borremos cuando quieras.</p>
+  </div>
+
+  <h2>Quién es responsable</h2>
+  <p>Petily es un proyecto independiente hecho en Argentina. Para cualquier consulta sobre tus datos, escribinos a <a href="mailto:chechu.uba@gmail.com">chechu.uba@gmail.com</a>.</p>
+
+  <h2>Qué datos pedimos y para qué</h2>
+  <p>Cuando te anotás en la lista de espera guardamos:</p>
+  <ul>
+    <li>Tu <strong>mail</strong>, para avisarte del lanzamiento.</li>
+    <li>Si nos lo contás, <strong>qué mascota tenés</strong> y <strong>cómo llevás hoy sus vacunas</strong>, para entender mejor qué necesitás.</li>
+    <li>La <strong>fecha</strong> en que te anotaste y <strong>desde dónde llegaste</strong> (por ejemplo, Instagram), para saber qué canales funcionan.</li>
+  </ul>
+  <p>No usamos tu mail para nada más: ni publicidad, ni newsletters que no pediste.</p>
+
+  <h2>Dónde se guardan</h2>
+  <p>En una planilla privada de Google Sheets a la que solo accede el equipo de Petily. Los servidores de Google pueden estar fuera de Argentina. Guardamos los datos hasta el lanzamiento, o hasta que nos pidas borrarlos.</p>
+
+  <h2>Google Analytics y cookies</h2>
+  <p>Usamos <strong>Google Analytics</strong> para contar visitas y saber cuántas personas se anotan, sin saber quién sos: nunca le enviamos tu mail ni tu nombre. Analytics guarda en tu navegador unas cookies (por ejemplo <code>_ga</code>) que duran hasta 2 años.</p>
+  <ul>
+    <li>Cómo usa Google estos datos: <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener" target="_blank">Cómo utiliza Google la información de sitios que usan sus servicios</a>.</li>
+    <li>Si no querés que te cuente: <a href="https://tools.google.com/dlpage/gaoptout?hl=es" rel="noopener" target="_blank">complemento para inhabilitar Google Analytics</a>, o borrá y bloqueá las cookies desde tu navegador.</li>
+  </ul>
+
+  <h2>Tus derechos</h2>
+  <p>Podés pedir ver, corregir o borrar tus datos cuando quieras, gratis, escribiendo a <a href="mailto:chechu.uba@gmail.com">chechu.uba@gmail.com</a>. Te respondemos dentro de los 10 días hábiles.</p>
+  <p class="legal">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto, conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+  <h2>Cambios</h2>
+  <p>Si cambiamos algo de esta página, actualizamos la fecha de arriba. Si el cambio es importante, te avisamos por mail.</p>
+
+  <p><a href="./">Volver a Petily</a></p>
+</main>
+
+<footer>
+  <div class="wrap">Petily · Hecho en Argentina</div>
+</footer>
+</body>
+</html>
